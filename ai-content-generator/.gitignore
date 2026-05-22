@@ -1,0 +1,40 @@
+# Maven build files
+target/
+*.jar
+*.war
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Node (if using npm)
+node_modules/
+package-lock.json
+
+# Database
+*.db
+*.h2.db
+
+# OS
+.DS_Store
+Thumbs.db

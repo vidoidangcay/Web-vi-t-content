@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - AI Content Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+        }
+
+        body {
+            background: #f8f9fa;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+
+        .container-main {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-type-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .badge-blog { background-color: #dbeafe; color: #1e40af; }
+        .badge-caption { background-color: #fce7f3; color: #9d174d; }
+        .badge-email { background-color: #dbeafe; color: #1e40af; }
+        .badge-slogan { background-color: #fef3c7; color: #92400e; }
+        .badge-seo { background-color: #d1fae5; color: #065f46; }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .highlight {
+            background-color: #fef3c7;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-magic"></i> AI Content Generator</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/history">History</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container container-main">
+        <h2 class="mb-4"><i class="fas fa-search"></i> Search Results</h2>
+        <p class="text-muted">Search for: <strong th:text="${keyword}"></strong></p>
+
+        <div th:if="${!contents.isEmpty()}">
+            <p class="text-muted mb-4">Found <strong th:text="${contents.size()}"></strong> result(s)</p>
+            <div th:each="content : ${contents}" class="content-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div class="flex-grow-1">
+                        <span th:class="'content-type-badge badge-' + ${content.contentType.toLowerCase()}" 
+                              th:text="${content.contentType}"></span>
+                        <h5 class="mt-2" th:text="${content.topic}"></h5>
+                        <p class="text-muted small" th:text="'Target: ' + ${content.targetAudience}"></p>
+                        <p class="content-preview" th:text="${#strings.abbreviate(content.generatedText, 200)}"></p>
+                        <small class="text-muted" th:text="'Created: ' + ${#temporals.format(content.createdAt, 'dd/MM/yyyy HH:mm')}"></small>
+                    </div>
+                    <a th:href="'/view/' + ${content.id}" class="btn btn-sm btn-primary ms-3">
+                        <i class="fas fa-eye"></i> View
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${contents.isEmpty()}" class="no-results">
+            <i class="fas fa-search" style="font-size: 3rem; color: #ddd; margin-bottom: 20px;"></i>
+            <h4>No results found</h4>
+            <p class="text-muted">Try a different search term or <a href="/">generate new content</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AI Content Generator. Powered by Google Gemini AI.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
